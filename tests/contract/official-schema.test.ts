@@ -28,7 +28,7 @@ describe.each([...fixtures, ...extra])('%s', (file) => {
   it('declares the schema version it is validated against', () => {
     const declared = (data as { $schema?: unknown }).$schema;
     if (declared === undefined) return;
-    // e.g. https://unpkg.com/@jsonresume/schema@1.3.1/schema.json or …/resume-schema/v1.2.1/schema.json
+    // e.g. https://unpkg.com/@jsonresume/schema@1.11.0/schema.json or …/resume-schema/v1.2.1/schema.json
     const version = /(?:@|\/v)(\d+\.\d+\.\d+)\/schema\.json$/.exec(String(declared))?.[1];
     expect(version, `unrecognised $schema: ${String(declared)}`).toBe(schemaVersion);
   });
