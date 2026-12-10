@@ -80,6 +80,7 @@ const accessibleName = (item: WorkItem) =>
                     {item.position ?? item.name}
                     {current && <span class="now" />}
                   </span>
+                  {/* A space between the two lines, so the visible text reads "Role Org" and stays inside the accessible name (WCAG 2.5.3). */}{' '}
                   <span class="meta">{joinParts([hasOrg(item) && item.name, hasDates(item) && range(item)])}</span>
                 </span>
                 {open && <Icon name="chevron" size={16} class="chevron" />}
